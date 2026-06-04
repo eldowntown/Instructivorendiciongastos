@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructivo de Carga de Gastos - Cerolini & Ferrari</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F15A24', // Vermilion orange from corporate guidelines
+                            orangeHover: '#D9481B',
+                            lightOrange: '#FFF3EE',
+                            peach: '#FBC4AC',
+                            dark: '#1C1C1C',
+                            gray: '#7A7A7A',
+                            bgLight: '#F8F9FA'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-shadow {
+            box-shadow: 0 10px 30px -10px rgba(241, 90, 36, 0.15);
+        }
+        .card-glow:hover {
+            box-shadow: 0 15px 30px -5px rgba(241, 90, 36, 0.25);
+            transform: translateY(-4px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-brand-bgLight text-brand-dark font-sans leading-relaxed min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- Styled Corporate Emblem mimicking C&F identity -->
+                <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                    C
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-wider text-lg block">CEROLINI <span class="text-brand-orange">&</span> FERRARI</span>
+                    <span class="text-xs text-brand-gray tracking-widest uppercase block -mt-1">Abogados</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-brand-gray">
+                <a href="#requisitos" class="hover:text-brand-orange transition-colors">Requisitos de Carga</a>
+                <a href="#medios" class="hover:text-brand-orange transition-colors">Medios de Pago</a>
+                <a href="#proveedores" class="hover:text-brand-orange transition-colors">Proveedores y Facturas</a>
+                <a href="#asistente" class="bg-brand-orange text-white px-4 py-2 rounded-full hover:bg-brand-orangeHover transition-all text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Asistente de Carga
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative py-16 bg-white overflow-hidden border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 space-y-6">
+                    <h1 class="text-4xl md:text-5xl font-black text-brand-dark tracking-tight">
+                        Instructivo para la <br class="hidden sm:inline">
+                        <span class="text-brand-orange">Carga de Gastos</span> en la Intra
+                    </h1>
+                    
+                    <!-- Golden Rule styled beautifully inside an impactful callout -->
+                    <div class="p-5 bg-brand-lightOrange border-l-4 border-brand-orange rounded-r-2xl space-y-2 custom-shadow">
+                        <div class="flex items-center gap-2 text-brand-orange font-bold text-sm uppercase tracking-wide">
+                            <i class="fa-solid fa-eye text-lg"></i> REGLA DE ORO
+                        </div>
+                        <p class="text-brand-dark text-sm leading-relaxed font-medium">
+                            Cuando cargamos gastos de clientes en la intra, lo primero que tenemos que pensar es que <strong class="text-brand-orange">ese concepto lo va a leer el cliente</strong>. Por lo tanto, debemos ser sumamente claros, prolijos y concisos con el detalle.
+                        </p>
+                    </div>
+                </div>
+                <!-- Right Side Graphic mirroring slide layout -->
+                <div class="md:col-span-5 relative flex justify-center">
+                    <div class="w-72 h-72 rounded-full bg-brand-lightOrange relative flex items-center justify-center animate-pulse" style="animation-duration: 8s;">
+                        <div class="w-56 h-56 rounded-full bg-brand-peach flex items-center justify-center opacity-80">
+                            <div class="w-40 h-40 rounded-full bg-brand-orange flex items-center justify-center shadow-lg text-white text-5xl">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Absolute floating decorative circle elements matching the PPT aesthetic -->
+                    <div class="absolute top-4 right-12 w-10 h-10 rounded-full bg-brand-orange opacity-40"></div>
+                    <div class="absolute bottom-6 left-12 w-6 h-6 rounded-full bg-brand-peach"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REQUISITOS DE CARGA (CHECKLIST) -->
+    <section id="requisitos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-3xl font-extrabold text-brand-dark tracking-tight">Al cargar tengan en cuenta...</h2>
+            <p class="text-brand-gray text-sm max-w-xl mx-auto">Revisá este checklist rápido para evitar errores comunes antes de enviar cualquier formulario en la intranet.</p>
+        </div>
+
+        <!-- Dynamic Grid of Steps using PPT card aesthetic -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Item 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 card-glow transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-brand-lightOrange text-brand-orange flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark mb-2">Fecha del Gasto</h3>
+                    <p class="text-brand-gray text-xs">Asegurate de colocar la fecha real en la que se efectuó el pago o el desembolso.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between text-[11px] text-brand-gray">
+                    <span>Requisito Obligatorio</span>
+                    <i class="fa-solid fa-asterisk text-brand-orange"></i>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 card-glow transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-brand-lightOrange text-brand-orange flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark mb-2">¿A quién cargamos?</h3>
+                    <p class="text-brand-gray text-xs">Tené siempre en claro el destino: si el gasto corresponde estrictamente al <strong>estudio</strong> o si es atribuible a un <strong>cliente</strong>.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between text-[11px] text-brand-orange font-semibold">
+                    <span>Clasificación</span>
+                    <span>Estudio / Cliente</span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 card-glow transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-brand-lightOrange text-brand-orange flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark mb-2">Asunto de TimeBilling</h3>
+                    <p class="text-brand-gray text-xs">Colocá el nombre del asunto de TB lo más idéntico posible al nombre real. Esto previene demoras y errores de facturación.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between text-[11px] text-brand-gray">
+                    <span>Evitar desvíos</span>
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 card-glow transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-brand-lightOrange text-brand-orange flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-brand-dark mb-2">Monto y Proveedor</h3>
+                    <p class="text-brand-gray text-xs">Aclarar siempre el proveedor, junto con el monto total final del gasto.</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between text-[11px] text-brand-gray">
+                    <span>Transparencia</span>
+                    <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- EJEMPLOS Y CASOS ESPECIALES (Interactive Box) -->
+        <div class="mt-8 bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 custom-shadow">
+            <h3 class="text-xl font-extrabold text-brand-dark mb-6 flex items-center gap-2">
+                <span class="w-2.5 h-6 bg-brand-orange rounded-full inline-block"></span> Claridad en el Concepto y Casos Especiales
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Case 1: Carta Documento / Descargo -->
+                <div class="space-y-4">
+                    <div class="bg-brand-lightOrange/40 rounded-2xl p-5 border border-brand-peach/40">
+                        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider block mb-2">Ejemplo: Descargos o Cartas Documento (CD)</span>
+                        <p class="text-xs text-brand-gray leading-relaxed mb-4">
+                            Si enviamos un descargo o una CD, indicar con precisión el nombre del asunto. Poner simplemente <em>"Envío descargo"</em> no brinda información útil al cliente que revisa su extracto.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 bg-red-50 rounded-xl border border-red-100 text-red-700">
+                                <span class="font-bold block mb-1 text-red-800"><i class="fa-solid fa-xmark"></i> Incorrecto:</span>
+                                "Envío descargo"
+                            </div>
+                            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-100 text-emerald-700">
+                                <span class="font-bold block mb-1 text-emerald-800"><i class="fa-solid fa-check"></i> Correcto:</span>
+                                "Juan Pérez - Envío de descargo"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 2: Clientes Exterior / Descripciones cortas -->
+                <div class="space-y-4 flex flex-col justify-between">
+                    <div class="bg-brand-lightOrange/40 rounded-2xl p-5 border border-brand-peach/40 flex-1">
+                        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider block mb-2">Clientes del Exterior</span>
+                        <p class="text-xs text-brand-gray leading-relaxed mb-4">
+                            Si el gasto corresponde a un cliente del exterior que se maneja comercialmente en <span class="font-bold text-brand-dark">inglés</span>, la descripción del gasto <strong>también debe ser redactada en inglés</strong>.
+                        </p>
+                        <div class="flex items-center gap-2 text-[11px] text-amber-700 bg-amber-50 p-2.5 rounded-xl border border-amber-100">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>Recordatorio: Mantener la descripción breve explicando la causa de forma muy concisa.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIOS DE PAGO SECTION (Interactive Tabs and Selector Wizard) -->
+    <section id="medios" class="bg-white py-16 border-t border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-3 mb-12">
+                <h2 class="text-3xl font-extrabold text-brand-dark tracking-tight">Medio de Pago Seleccionado</h2>
+                <p class="text-brand-gray text-sm max-w-xl mx-auto">
+                    Este punto es crucial: nos permite divisar exactamente por qué canal real se realizó o se saldará el egreso. ¡Hacé clic en cada medio para ver su regla de carga!
+                </p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button onclick="switchTab('transferencia')" id="btn-transferencia" class="tab-btn px-6 py-3 rounded-full text-sm font-bold transition-all flex items-center gap-2 bg-brand-orange text-white shadow-lg shadow-brand-orange/25">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> Transferencia
+                </button>
+                <button onclick="switchTab('tarjeta')" id="btn-tarjeta" class="tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all flex items-center gap-2 bg-brand-bgLight text-brand-gray hover:text-brand-dark">
+                    <i class="fa-regular fa-credit-card"></i> Tarjeta de Crédito/Débito
+                </button>
+                <button onclick="switchTab('efectivo')" id="btn-efectivo" class="tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all flex items-center gap-2 bg-brand-bgLight text-brand-gray hover:text-brand-dark">
+                    <i class="fa-solid fa-money-bill-1-wave"></i> Efectivo (Caja Chica)
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="max-w-3xl mx-auto">
+                <!-- Content: Transferencia -->
+                <div id="content-transferencia" class="tab-content block p-8 bg-brand-bgLight rounded-3xl border border-gray-100 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="text-lg font-bold text-brand-dark">Opción: Transferencia</h4>
+                            <p class="text-sm text-brand-gray leading-relaxed">
+                                Se utiliza en todos aquellos casos en los que el estudio abonará el gasto por vía bancaria, ya sea de forma directa al proveedor o reembolsando el monto a vos.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Critical Rule Alert inside Tab -->
+                    <div class="bg-white border-l-4 border-amber-500 rounded-r-2xl p-5 shadow-sm space-y-2">
+                        <span class="text-xs font-extrabold text-amber-600 uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fa-solid fa-triangle-exclamation"></i> IMPORTANTE PARA TU REEMBOLSO
+                        </span>
+                        <p class="text-xs text-brand-gray leading-relaxed">
+                            Siempre que realices un pago <strong class="text-brand-dark">de tu propio bolsillo</strong> (ya sea usando tu efectivo personal o tu tarjeta privada), en el formulario de la Intra debes marcar <strong class="text-brand-orange">"Transferencia"</strong> como medio de pago. Esta es la única forma en la cual el sistema gestionará tu reembolso.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Content: Tarjeta -->
+                <div id="content-tarjeta" class="tab-content hidden p-8 bg-brand-bgLight rounded-3xl border border-gray-100 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-regular fa-credit-card"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="text-lg font-bold text-brand-dark">Opción: Tarjeta de Crédito o Débito</h4>
+                            <p class="text-sm text-brand-gray leading-relaxed">
+                                Esta opción se reserva de manera exclusiva para una sola situación.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-brand-peach rounded-2xl p-5 shadow-sm">
+                        <span class="text-xs font-extrabold text-brand-orange uppercase tracking-wider block mb-1">REGLA ÚNICA</span>
+                        <p class="text-xs text-brand-gray leading-relaxed">
+                            Vas a seleccionar "Tarjeta" únicamente en el caso de que el gasto haya sido pagado con las tarjetas corporativas/físicas del estudio. No la uses para tus tarjetas personales.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Content: Efectivo -->
+                <div id="content-efectivo" class="tab-content hidden p-8 bg-brand-bgLight rounded-3xl border border-gray-100 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-money-bill-1-wave"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="text-lg font-bold text-brand-dark">Opción: Efectivo (Caja Chica)</h4>
+                            <p class="text-sm text-brand-gray leading-relaxed">
+                                Su uso es únicamente para casos en donde administración brindó dinero en efectivo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-brand-peach rounded-2xl p-5 shadow-sm">
+                        <span class="text-xs font-extrabold text-brand-orange uppercase tracking-wider block mb-1">REGLA ÚNICA</span>
+                        <p class="text-xs text-brand-gray leading-relaxed">
+                            Solo debés marcar "Efectivo" si, previamente a realizar el gasto, el sector de <span class="font-semibold text-brand-dark">Administración te entregó dinero físico/billetes</span> para poder saldar esa compra o servicio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE WIZARD (Asistente de Medios de Pago) -->
+            <div id="asistente" class="max-w-3xl mx-auto mt-12 bg-brand-lightOrange/30 border border-brand-peach/50 rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-full bg-brand-orange text-white flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-brand-dark text-base">Asistente: ¿Qué medio de pago selecciono?</h4>
+                        <p class="text-brand-gray text-xs">Respondé a tu situación real y te diremos el campo exacto a marcar.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-xs font-bold text-brand-gray uppercase">Seleccioná cómo se pagó:</p>
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <button onclick="resolvePayment('pago_bolsillo')" class="p-4 bg-white hover:bg-brand-lightOrange/60 border border-gray-100 rounded-2xl text-left text-xs font-medium text-brand-dark transition-all flex flex-col justify-between h-24">
+                            <i class="fa-solid fa-wallet text-brand-orange text-lg"></i>
+                            <span>De mi propio bolsillo (Efectivo/Tarjeta mía)</span>
+                        </button>
+                        <button onclick="resolvePayment('tarjeta_estudio')" class="p-4 bg-white hover:bg-brand-lightOrange/60 border border-gray-100 rounded-2xl text-left text-xs font-medium text-brand-dark transition-all flex flex-col justify-between h-24">
+                            <i class="fa-regular fa-credit-card text-brand-orange text-lg"></i>
+                            <span>Con la Tarjeta física del Estudio</span>
+                        </button>
+                        <button onclick="resolvePayment('caja_chica')" class="p-4 bg-white hover:bg-brand-lightOrange/60 border border-gray-100 rounded-2xl text-left text-xs font-medium text-brand-dark transition-all flex flex-col justify-between h-24">
+                            <i class="fa-solid fa-hand-holding-dollar text-brand-orange text-lg"></i>
+                            <span>Administración me dio efectivo físico</span>
+                        </button>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div id="wizard-result" class="hidden mt-4 p-4 rounded-2xl border transition-all duration-300">
+                        <p id="wizard-result-text" class="text-xs"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROVEEDORES Y FACTURACIÓN -->
+    <section id="proveedores" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-3xl font-extrabold text-brand-dark tracking-tight">Proveedores, Cuentas y Adjuntos</h2>
+            <p class="text-brand-gray text-sm max-w-xl mx-auto">Dos pilares críticos: los datos para que Administración pueda pagar y el correcto envío de comprobantes.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-stretch">
+            
+            <!-- Box 1: Datos Bancarios -->
+            <div class="bg-white rounded-3xl border border-gray-100 p-8 custom-shadow flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-brand-lightOrange/40 -z-0"></div>
+                <div class="relative z-10 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-university"></i>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-brand-dark">Datos Bancarios para Transferencias</h3>
+                    </div>
+                    
+                    <p class="text-xs text-brand-gray leading-relaxed">
+                        Es de suma importancia registrar con precisión los datos de transferencia, sobre todo cuando se trata de un <strong class="text-brand-dark">proveedor nuevo</strong>.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 bg-brand-bgLight rounded-2xl space-y-1.5 border border-gray-100">
+                            <span class="text-[11px] font-extrabold text-brand-orange uppercase block"><i class="fa-solid fa-users"></i> Proveedores Habituales</span>
+                            <p class="text-xs text-brand-gray">
+                                No es obligatorio registrar nuevamente los datos de cuentas de proveedores recurrentes (Ej. <strong class="text-brand-dark">Andreani, Merovich o corresponsales habituales</strong>), a menos que te indiquen expresamente que cambiaron sus datos bancarios.
+                            </p>
+                        </div>
+                        
+                        <div class="p-4 bg-brand-lightOrange rounded-2xl space-y-1.5 border border-brand-peach/40">
+                            <span class="text-[11px] font-extrabold text-brand-orange uppercase block"><i class="fa-solid fa-user-plus"></i> Proveedores Nuevos</span>
+                            <p class="text-xs text-brand-gray">
+                                Si empezás a operar con una escribanía nueva o un corresponsal inédito, <strong class="text-brand-dark">solicitá siempre los datos bancarios</strong> y cargalos completos en el formulario.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-gray-50 flex items-center gap-2 text-xs font-semibold text-brand-orange">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Tildar si el gasto se reembolsa o no al cargador.</span>
+                </div>
+            </div>
+
+            <!-- Box 2: Facturas (Styled exactly like the PPT badge card) -->
+            <div class="border-2 border-brand-orange rounded-3xl bg-white p-8 relative flex flex-col justify-between overflow-visible">
+                <!-- Overlapping circular badge mimicking PPT image with Bolt icon -->
+                <div class="absolute -top-7 left-1/2 transform -translate-x-1/2 w-14 h-14 rounded-full bg-brand-orange flex items-center justify-center text-white text-2xl shadow-lg shadow-brand-orange/30">
+                    <i class="fa-solid fa-file-shield"></i>
+                </div>
+                
+                <div class="mt-4 space-y-6">
+                    <div class="text-center">
+                        <h3 class="font-extrabold text-xl text-brand-dark">Adjunto y Gestión de Facturas</h3>
+                        <p class="text-xs text-brand-gray mt-1">Cómo actuar según la disponibilidad del comprobante</p>
+                    </div>
+
+                    <div class="space-y-4 text-xs text-brand-gray">
+                        <div class="flex items-start gap-3 p-4 bg-brand-bgLight rounded-2xl">
+                            <div class="w-6 h-6 rounded-full bg-brand-orange/10 text-brand-orange flex items-center justify-center font-bold flex-shrink-0">1</div>
+                            <p class="leading-relaxed">
+                                <strong class="text-brand-dark">¿Tenés la factura en mano?</strong> <br>
+                                Al momento de completar el formulario en la Intra, agregala sin excepción como un archivo adjunto dentro de la carga correspondiente.
+                            </p>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-4 bg-brand-bgLight rounded-2xl">
+                            <div class="w-6 h-6 rounded-full bg-brand-orange/10 text-brand-orange flex items-center justify-center font-bold flex-shrink-0">2</div>
+                            <p class="leading-relaxed">
+                                <strong class="text-brand-dark">¿Obtuviste la factura después?</strong> <br>
+                                En caso de no poseerla durante la carga pero conseguirla con posterioridad, debes enviarla por correo inmediatamente a la casilla oficial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Badge Link -->
+                <div class="mt-8 bg-brand-lightOrange hover:bg-brand-orange/10 transition-colors border border-brand-peach/40 rounded-2xl p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-orange text-white flex items-center justify-center text-sm">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-brand-gray uppercase font-bold block leading-none">Enviar factura a:</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-brand-dark">proveedores@ceroliniferrari.com.ar</span>
+                        </div>
+                    </div>
+                    <a href="mailto:proveedores@ceroliniferrari.com.ar" class="w-8 h-8 rounded-full bg-white text-brand-orange flex items-center justify-center text-xs hover:scale-110 transition-transform shadow-sm">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER WITH SOCIALS MATCHING IMAGE -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="grid md:grid-cols-12 gap-8 items-center pb-12 border-b border-zinc-800">
+                <div class="md:col-span-6 space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-white font-black text-sm">
+                            C
+                        </div>
+                        <span class="font-extrabold tracking-wider text-base text-white">CEROLINI & FERRARI <span class="text-xs font-normal text-zinc-500 uppercase block tracking-widest -mt-1">Abogados</span></span>
+                    </div>
+                    <p class="text-xs text-zinc-400 max-w-sm">
+                        Simplificamos la carga administrativa para priorizar la claridad, transparencia y eficiencia con nuestros clientes y corresponsales.
+                    </p>
+                </div>
+
+                <!-- Social media icons matching the style of the bottom slide image -->
+                <div class="md:col-span-6 flex justify-start md:justify-end items-center space-x-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 hover:bg-brand-orange hover:text-white transition-all text-zinc-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 hover:bg-brand-orange hover:text-white transition-all text-zinc-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 hover:bg-brand-orange hover:text-white transition-all text-zinc-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 hover:bg-brand-orange hover:text-white transition-all text-zinc-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 space-y-4 sm:space-y-0">
+                <span>&copy; 2026 Cerolini & Ferrari Abogados. Todos los derechos reservados.</span>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-brand-orange">Políticas Internas</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-brand-orange">Soporte Sistemas</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // 1. Tab Swapping logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            
+            // Show active content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('content-' + tabId).classList.add('block');
+
+            // Reset buttons styling
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all flex items-center gap-2 bg-brand-bgLight text-brand-gray hover:text-brand-dark";
+            });
+
+            // Set active button styling
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "tab-btn px-6 py-3 rounded-full text-sm font-bold transition-all flex items-center gap-2 bg-brand-orange text-white shadow-lg shadow-brand-orange/25";
+        }
+
+        // 2. Wizard calculator logic
+        function resolvePayment(scenario) {
+            const resultBox = document.getElementById('wizard-result');
+            const resultText = document.getElementById('wizard-result-text');
+
+            resultBox.classList.remove('hidden');
+
+            if (scenario === 'pago_bolsillo') {
+                resultBox.className = "mt-4 p-5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-800 transition-all duration-300";
+                resultText.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold mb-1">
+                        <i class="fa-solid fa-circle-check text-base"></i> SELECCIONÁ: "TRANSFERENCIA"
+                    </div>
+                    <span>Al haber financiado el gasto de forma particular, debés tildar <strong class="underline">Transferencia</strong> para que el estudio reconozca el reembolso y te devuelva los fondos correspondientes.</span>
+                `;
+            } else if (scenario === 'tarjeta_estudio') {
+                resultBox.className = "mt-4 p-5 rounded-2xl border bg-sky-50 border-sky-200 text-sky-800 transition-all duration-300";
+                resultText.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold mb-1">
+                        <i class="fa-solid fa-circle-check text-base"></i> SELECCIONÁ: "TARJETA DE CRÉDITO/DÉBITO"
+                    </div>
+                    <span>Marcá esta casilla únicamente porque se utilizaron tarjetas provistas directamente por Administración de Cerolini & Ferrari.</span>
+                `;
+            } else if (scenario === 'caja_chica') {
+                resultBox.className = "mt-4 p-5 rounded-2xl border bg-amber-50 border-amber-200 text-amber-800 transition-all duration-300";
+                resultText.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold mb-1">
+                        <i class="fa-solid fa-circle-check text-base"></i> SELECCIONÁ: "EFECTIVO (CAJA CHICA)"
+                    </div>
+                    <span>Úsalo exclusivamente cuando hayas recibido la plata en mano de forma física por parte del sector administrativo del estudio para la compra.</span>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
